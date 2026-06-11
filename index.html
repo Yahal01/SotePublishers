@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sote Publishers - Bantap-Tai | African Publishing House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #D4AF37;
+            --gold-secondary: #B8860B;
+            --black: #000000;
+            --charcoal: #1A1A1A;
+            --white: #FFFFFF;
+            --off-white: #F5F5F0;
+            --light-gray: #E8E8E8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: var(--charcoal);
+            background-color: var(--white);
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cinzel', 'Georgia', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--black);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--light-gray);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .logo-text {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background-color: var(--gold-primary);
+            color: var(--black);
+            padding: 0.75rem 1.5rem;
+            border-radius: 3px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold-primary);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--gold-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--off-white) 0%, var(--white) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            border-bottom: 2px solid var(--gold-primary);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: radial-gradient(circle at 30% 30%, var(--gold-primary), var(--gold-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .hero h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 3px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: 2px solid;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--gold-primary);
+            color: var(--black);
+            border-color: var(--gold-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--gold-secondary);
+            border-color: var(--gold-secondary);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--black);
+            border-color: var(--black);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--black);
+            color: var(--white);
+        }
+
+        /* Stats Section */
+        .stats {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 5rem 2rem;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            color: var(--gold-primary);
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: var(--light-gray);
+            font-size: 1.05rem;
+            margin-bottom: 0;
+        }
+
+        /* Content Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-primary);
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--off-white);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            color: var(--charcoal);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-box, .vision-box {
+            padding: 1.5rem;
+            border-left: 4px solid var(--gold-primary);
+            background-color: var(--white);
+        }
+
+        .mission-box h4, .vision-box h4 {
+            color: var(--gold-primary);
+            margin-bottom: 0.5rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background-color: var(--off-white);
+            padding: 2rem;
+            border-top: 3px solid var(--gold-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-radius: 0 0 3px 3px;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .service-card h3 {
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-features li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+        }
+
+        .service-features li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: var(--gold-primary);
+        }
+
+        /* Books Section */
+        .books {
+            background-color: var(--off-white);
+        }
+
+        .books-filter {
+            margin-bottom: 3rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid var(--gold-primary);
+            background-color: transparent;
+            color: var(--gold-primary);
+            cursor: pointer;
+            font-weight: 600;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--gold-primary);
+            color: var(--black);
+        }
+
+        .search-box {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 1rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 3px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .book-card {
+            background-color: var(--white);
+            border-radius: 3px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--black);
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+            font-family: 'Cinzel', serif;
+            position: relative;
+        }
+
+        .book-cover::before {
+            content: '📖';
+            position: absolute;
+            opacity: 0.3;
+            font-size: 5rem;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+            min-height: 2.5rem;
+        }
+
+        .book-author {
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .book-genre {
+            background-color: var(--off-white);
+            color: var(--charcoal);
+            padding: 0.3rem 0.7rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        /* Author Signup Section */
+        .author-signup {
+            background-color: var(--white);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--black);
+            font-family: 'Cinzel', serif;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid var(--light-gray);
+            border-radius: 3px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input-label {
+            display: block;
+            padding: 1rem;
+            background-color: var(--off-white);
+            border: 2px dashed var(--gold-primary);
+            border-radius: 3px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--gold-primary);
+        }
+
+        .file-input-label:hover {
+            background-color: rgba(212, 175, 55, 0.05);
+        }
+
+        .file-input-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--gold-primary);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--off-white);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info h3 {
+            color: var(--black);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 2rem;
+        }
+
+        .contact-label {
+            color: var(--gold-primary);
+            font-weight: 600;
+            font-family: 'Cinzel', serif;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-value {
+            color: var(--charcoal);
+            font-size: 0.95rem;
+        }
+
+        .contact-value a {
+            color: var(--gold-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            text-decoration: underline;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--gold-primary);
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--black);
+            color: var(--gold-primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 3px solid var(--gold-primary);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo span {
+            color: var(--gold-primary);
+        }
+
+        .footer-text {
+            color: var(--light-gray);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--gold-primary);
+            margin: 1.5rem auto;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 3px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            color: var(--charcoal);
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--gold-primary);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--gold-primary);
+            color: var(--black);
+            padding: 1rem 2rem;
+            border-radius: 3px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                gap: 1rem;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                padding: 2rem;
+                border-bottom: 1px solid var(--light-gray);
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .about-content,
+            .contact-content,
+            .mission-vision,
+            .form-row,
+            .hero-buttons {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 3rem 1rem;
+            }
+
+            .stats-container {
+                gap: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .hero-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .section-title {
+                margin-bottom: 2rem;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .books-filter {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            footer {
+                padding: 2rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .books-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--charcoal);
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">
+                <div style="width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <span style="color: var(--black); font-weight: bold; font-size: 1.2rem;">S</span>
+                </div>
+                <span class="logo-text">SOTE <span>PUBLISHERS</span></span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#books">Our Books</a></li>
+                <li><a href="#author-signup">For Authors</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#author-signup" class="cta-button">Get Started</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <span style="font-size: 3rem;">📚</span>
+            </div>
+            <h1>SOTE PUBLISHERS</h1>
+            <div class="tagline">BANTAP-TAI — A STEP AHEAD</div>
+            <p>Empowering African voices. Publishing authentic stories. Informing the world. We transform your manuscript into a professionally published book with comprehensive support every step of the way.</p>
+            <div class="hero-buttons">
+                <a href="#author-signup" class="btn btn-primary">Publish Your Book</a>
+                <a href="#books" class="btn btn-secondary">Browse Our Library</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>Authors Published</p>
+            </div>
+            <div class="stat-item">
+                <h3>1,589</h3>
+                <p>Books in Circulation</p>
+            </div>
+            <div class="stat-item">
+                <h3>6 Years</h3>
+                <p>Industry Experience</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Author Satisfaction</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who We Are</h3>
+                    <p>Sote Publishers is an Africa-inspired publishing house committed to amplifying authentic stories, knowledge, and ideas that inspire, educate, and transform. We are based in Moi's Bridge, Kenya, and serve as a gateway for African voices to reach the world.</p>
+                    <p>Our team brings together 6 years of combined experience in the publishing industry. With in-house editors, reviewers, and designers, we ensure every author receives exceptional service from manuscript to market.</p>
+                    <p>We believe in making publishing accessible. Our flexible and competitive rates, comprehensive support system, and mentorship programs ensure both established and emerging authors can share their stories with the world.</p>
+                </div>
+                <div class="mission-vision">
+                    <div class="mission-box">
+                        <h4>OUR MISSION</h4>
+                        <p>To empower African voices by publishing authentic, high-quality books that inspire, educate, and transform. We are committed to increasing African authorship and fostering a culture of reading African-published books.</p>
+                    </div>
+                    <div class="vision-box">
+                        <h4>OUR VISION</h4>
+                        <p>A world where African stories are celebrated globally, where emerging writers have the support they need to succeed, and where knowledge and creativity flow freely across our continent and beyond.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>📖 Publishing Services</h3>
+                    <p>Complete end-to-end publishing support tailored to your needs.</p>
+                    <ul class="service-features">
+                        <li>Professional editing & proofreading</li>
+                        <li>Cover design & layout</li>
+                        <li>ISBN allocation</li>
+                        <li>Print & digital formats</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>✏️ Content Excellence</h3>
+                    <p>Specialized in multiple genres with expert guidance.</p>
+                    <ul class="service-features">
+                        <li>Memoirs & Biography</li>
+                        <li>Children's Books</li>
+                        <li>Professional Books</li>
+                        <li>Selected Fiction</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>🎯 Author Support</h3>
+                    <p>Comprehensive marketing and branding for your success.</p>
+                    <ul class="service-features">
+                        <li>Author branding sessions</li>
+                        <li>Marketing strategy</li>
+                        <li>Sales assistance</li>
+                        <li>Media opportunities</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>🌱 Mentorship Program</h3>
+                    <p>Nurturing the next generation of African writers.</p>
+                    <ul class="service-features">
+                        <li>Writer guidance</li>
+                        <li>Industry insights</li>
+                        <li>Network access</li>
+                        <li>Skill development</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>🏆 What You Get</h3>
+                    <p>Every author receives our complete publishing package.</p>
+                    <ul class="service-features">
+                        <li>ISBN number</li>
+                        <li>2 Author copies</li>
+                        <li>Certificate of publication</li>
+                        <li>2 branding sessions</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <h3>💼 Expert Team</h3>
+                    <p>Dedicated professionals committed to your success.</p>
+                    <ul class="service-features">
+                        <li>In-house editors</li>
+                        <li>Professional reviewers</li>
+                        <li>Design specialists</li>
+                        <li>Publishing experts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="books">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Published Books</h2>
+            </div>
+            <div class="search-box">
+                <input type="text" id="bookSearch" placeholder="Search by title or author...">
+            </div>
+            <div class="books-filter">
+                <button class="filter-btn active" data-filter="all">All Books</button>
+                <button class="filter-btn" data-filter="memoirs">Memoirs</button>
+                <button class="filter-btn" data-filter="biography">Biography</button>
+                <button class="filter-btn" data-filter="children">Children's Books</button>
+                <button class="filter-btn" data-filter="professional">Professional</button>
+                <button class="filter-btn" data-filter="fiction">Fiction</button>
+            </div>
+            <div class="books-grid" id="booksGrid">
+                <!-- Books will be populated here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Signup Section -->
+    <section id="author-signup" class="author-signup">
+        <div class="container">
+            <div class="section-title">
+                <h2>Become A Published Author</h2>
+            </div>
+            <div class="form-container">
+                <form id="authorForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location/City *</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookTitle">Book Title *</label>
+                        <input type="text" id="bookTitle" name="bookTitle" placeholder="What is your book called?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="genre">Book Genre *</label>
+                        <select id="genre" name="genre" required>
+                            <option value="">Select a genre</option>
+                            <option value="memoirs">Memoirs</option>
+                            <option value="biography">Biography</option>
+                            <option value="autobiography">Autobiography</option>
+                            <option value="children">Children's Books</option>
+                            <option value="professional">Professional</option>
+                            <option value="fiction">Fiction</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookDescription">Book Description/Synopsis *</label>
+                        <textarea id="bookDescription" name="bookDescription" placeholder="Tell us about your book..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="manuscriptStatus">Manuscript Status *</label>
+                        <select id="manuscriptStatus" name="manuscriptStatus" required>
+                            <option value="">Select status</option>
+                            <option value="completed">Completed & Ready</option>
+                            <option value="draft">Draft Stage</option>
+                            <option value="planning">In Planning Stage</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Manuscript/Sample (Optional)</label>
+                        <div class="file-input-wrapper">
+                            <label for="manuscript" class="file-input-label">
+                                📄 Click to upload or drag and drop
+                            </label>
+                            <input type="file" id="manuscript" name="manuscript" accept=".pdf,.doc,.docx,.txt">
+                            <div class="file-name" id="fileName"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Additional Information</label>
+                        <textarea id="message" name="message" placeholder="Any other details you'd like us to know?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Submit Your Application</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Details</h3>
+                    <div class="contact-item">
+                        <div class="contact-label">📍 Location</div>
+                        <div class="contact-value">Moi's Bridge, Kenya</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">📮 Postal Address</div>
+                        <div class="contact-value">P.O. Box 141-30202<br>Moi's Bridge, Kenya</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">📞 Phone</div>
+                        <div class="contact-value"><a href="tel:+254718449586">+254 718 449 586</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">📧 Email</div>
+                        <div class="contact-value"><a href="mailto:editor@sotepublishers.co.ke">editor@sotepublishers.co.ke</a></div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">🌐 Follow Us</div>
+                        <div class="social-links">
+                            <a href="https://facebook.com/SotePublishers" target="_blank" title="Facebook">f</a>
+                            <a href="https://twitter.com/SotePublishers" target="_blank" title="Twitter">𝕏</a>
+                            <a href="https://instagram.com/SotePublishers" target="_blank" title="Instagram">📷</a>
+                            <a href="https://youtube.com/@SotePublishers" target="_blank" title="YouTube">▶</a>
+                            <a href="https://tiktok.com/@SotePublishers" target="_blank" title="TikTok">♪</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3>Quick Message</h3>
+                    <form id="contactForm" style="margin-top: 2rem;">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" name="contactName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Your Email</label>
+                            <input type="email" id="contactEmail" name="contactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="contactMessage" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">SOTE <span>PUBLISHERS</span></div>
+            <div class="footer-divider"></div>
+            <p class="footer-text">Publishing Africa • Informing the World</p>
+            <p class="footer-text" style="font-size: 0.85rem; color: var(--light-gray); margin-top: 1.5rem;">
+                © 2024 Sote Publishers. All rights reserved. | Bantap-Tai — A Step Ahead
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample books data - you can update this with your actual published books
+        const booksData = [
+            { title: "Finding Your Purpose", author: "Jane Kariuki", genre: "memoirs", cover: "📖" },
+            { title: "Kenya's Business Leaders", author: "David Muthui", genre: "biography", cover: "👔" },
+            { title: "Tales of the Savanna", author: "Emily Omondi", genre: "children", cover: "🦁" },
+            { title: "Digital Transformation Guide", author: "Peter Kipchoge", genre: "professional", cover: "💻" },
+            { title: "The Forgotten Valley", author: "Margaret Kipchoge", genre: "fiction", cover: "🌄" },
+            { title: "Breaking Through Barriers", author: "Samuel Koech", genre: "biography", cover: "🏔️" },
+            { title: "My Journey Home", author: "Ruth Njoroge", genre: "memoirs", cover: "🏡" },
+            { title: "Leadership Excellence", author: "James Mwangi", genre: "professional", cover: "⭐" },
+            { title: "Adventure Awaits", author: "Sophie Kiplagat", genre: "children", cover: "🎒" },
+            { title: "Echoes of Yesterday", author: "Patrick Mutua", genre: "fiction", cover: "🎭" },
+            { title: "Women in Science", author: "Dr. Catherine Wambui", genre: "biography", cover: "🔬" },
+            { title: "The Storyteller's Art", author: "Charles Kipchoge", genre: "professional", cover: "✍️" }
+        ];
+
+        // DOM Elements
+        const booksGrid = document.getElementById('booksGrid');
+        const bookSearch = document.getElementById('bookSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const authorForm = document.getElementById('authorForm');
+        const contactForm = document.getElementById('contactForm');
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const manuscript = document.getElementById('manuscript');
+        const fileName = document.getElementById('fileName');
+
+        let currentFilter = 'all';
+
+        // Initialize
+        displayBooks(booksData);
+
+        // Display books
+        function displayBooks(books) {
+            if (books.length === 0) {
+                booksGrid.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><p>No books found matching your search.</p></div>';
+                return;
+            }
+            booksGrid.innerHTML = books.map(book => `
+                <div class="book-card">
+                    <div class="book-cover">${book.cover}</div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">by ${book.author}</div>
+                        <span class="book-genre">${book.genre}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter books
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                filterAndSearchBooks();
+            });
+        });
+
+        // Search books
+        bookSearch.addEventListener('input', filterAndSearchBooks);
+
+        function filterAndSearchBooks() {
+            let filtered = booksData;
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(book => book.genre === currentFilter);
+            }
+
+            const searchTerm = bookSearch.value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(book =>
+                    book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            displayBooks(filtered);
+        }
+
+        // File upload handling
+        manuscript.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                fileName.textContent = '✓ ' + e.target.files[0].name;
+            }
+        });
+
+        // Form submissions
+        authorForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(authorForm);
+            console.log('Author Application:', Object.fromEntries(formData));
+            showToast('Application submitted successfully! We will review your submission and contact you soon.');
+            authorForm.reset();
+            fileName.textContent = '';
+        });
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            console.log('Contact Message:', Object.fromEntries(formData));
+            showToast('Message sent successfully! We will get back to you soon.');
+            contactForm.reset();
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
